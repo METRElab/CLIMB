@@ -16,7 +16,7 @@ pip install -e .
 ## Live panel
 
 ```
-python -m cereb_platform serve
+python -m cereb_platform panel
 ```
 
 This opens the panel in your browser. Pick model A and, optionally, model B from the `models/` folder, pick delay or trace conditioning, set the ISI for delay (200–2500 ms; 350–1600 ms is the ideal cerebellar range) and press **Run**.
@@ -31,6 +31,15 @@ This opens the panel in your browser. Pick model A and, optionally, model B from
 Results are saved in `results/<time>_<protocol>/`
 
 Options: `--models DIR`, `--out DIR`, `--port N`, `--no-browser`.
+
+![The live panel comparing two models on delay conditioning](docs/images/live_panel.png)
+
+*The live panel partway through a delay run, comparing `lmu` (A) and `reservoir` (B).*
+
+![Learning plot with both models on one figure](docs/images/learning_plot.png)
+
+*The learning plot as saved with **Save simulation**: both models on the same three
+panels, one colour each.*
 
 ## Custom granule-layer model
 

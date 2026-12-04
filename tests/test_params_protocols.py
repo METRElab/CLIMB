@@ -37,6 +37,14 @@ def test_discovery_skips_broken_models():
     assert 'bad_locked.py' in errors
 
 
+def test_panel_command_and_serve_alias(tmp_path, capsys):
+    from cereb_platform.__main__ import main
+    for name in ('panel', 'serve'):          # both reach the panel command
+        with pytest.raises(SystemExit):
+            main([name, '--models', str(tmp_path / 'missing')])
+        assert 'models folder not found' in capsys.readouterr().err
+
+
 def test_protocol_isi_range():
     assert protocols.resolve('delay', 1200)[0]['isi'] == 1.2
     assert protocols.resolve('delay')[0]['isi'] == 0.5

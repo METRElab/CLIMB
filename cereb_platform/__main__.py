@@ -16,11 +16,14 @@ def parse_set(items):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == 'serve':          # old name for `panel`, kept working
+        argv[0] = 'panel'
     ap = argparse.ArgumentParser(prog='python -m cereb_platform',
                                  description='Cerebellar testing platform: eyeblink conditioning.')
     sub = ap.add_subparsers(dest='cmd', required=True)
 
-    s = sub.add_parser('serve', help='open the live panel in your browser')
+    s = sub.add_parser('panel', help='open the live panel in your browser')
     s.add_argument('--models', default='models', help='folder of granule-layer model files')
     s.add_argument('--out', default='results', help='where results are saved')
     s.add_argument('--port', type=int, default=8000)
@@ -41,7 +44,7 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
 
-    if args.cmd == 'serve':
+    if args.cmd == 'panel':
         from .server import serve
         if not Path(args.models).is_dir():
             ap.error(f'models folder not found: {args.models}')

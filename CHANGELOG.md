@@ -13,6 +13,8 @@
 
 ### Changed
 
+- The command that opens the live panel is now `python -m cereb_platform panel`. The old
+  `python -m cereb_platform serve` still works.
 - **Input timeline.** The CS and US lamps in the input panel are replaced by a timeline
   of the whole experiment, from 0 to the run's full length, that fills in as the run goes.
   It shows the CS, the US and each model's eyelid trace with its blinks, and numbers the

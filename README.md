@@ -4,6 +4,8 @@ Test granule-layer models inside a fixed reference cerebellar circuit on eyeblin
 
 Models are built in [Nengo](https://www.nengo.ai/).
 
+Live web-view: [CLIMB](https://climb.sahirdhalla.com/)
+
 
 ## Install
 
